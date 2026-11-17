@@ -35,7 +35,14 @@ Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `np
 
 ## Organização
 
-- `src/main.jsx`: rotas, páginas e componentes.
+- `src/main.jsx`: ponto de entrada (monta o React e o roteador).
+- `src/App.jsx`: layout da aplicação (cabeçalho, conteúdo e rodapé).
+- `src/AppRoutes.jsx`: escolhe a página de acordo com o caminho.
+- `src/pages/`: uma página por arquivo (`Home`, `Catalogo`, `Tecnica`, `Vozes`, `Pessoa`, `Mapa`, `Fazer`, `Artigo`, `Sobre`, `Privacidade`, `Acessibilidade`).
+- `src/components/`: componentes reutilizáveis (`Header`, `Footer`, `Page`, cartões etc.).
+- `src/hooks/`: hooks próprios (`useReadingPreferences`).
+- `src/utils/`: funções auxiliares (`share`).
+- `src/nav.js`: itens do menu.
 - `src/data.js`: exemplos editoriais.
 - `src/style.css`: tokens visuais e estilos responsivos.
 
