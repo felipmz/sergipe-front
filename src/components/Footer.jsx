@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { projeto } from '../data';
 import nav from '../nav';
 
 export default function Footer() {
@@ -7,9 +8,9 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="footer-logo">de mão em mão</div>
-          <p>Um espaço para escutar, conhecer e preservar os saberes manuais de Sergipe.</p>
-          <p className="muted-light">Protótipo editorial. Pessoas, relatos e mídias reais dependem de consentimento e verificação.</p>
+          <div className="footer-logo">de ponto em ponto</div>
+          <p>{projeto.slogan}. Bordados, rendas e crochês que contam a história de Sergipe.</p>
+          <p className="muted-light">Projeto acadêmico da disciplina {projeto.disciplina}, {projeto.instituicao}.</p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -18,15 +19,15 @@ export default function Footer() {
           ))}
         </div>
         <div>
-          <h3>Transparência</h3>
-          <Link to="/privacidade">Privacidade e sigilo</Link>
+          <h3>Fale conosco</h3>
+          <a href={'mailto:' + projeto.email}>{projeto.email}</a>
+          <Link to="/privacidade">Privacidade e LGPD</Link>
           <Link to="/acessibilidade">Acessibilidade</Link>
-          <Link to="/sobre#etica">Compromisso ético</Link>
-          <p>Sem publicidade comportamental e sem cadastro público.</p>
+          <p>Sem publicidade e sem cadastro.</p>
         </div>
       </div>
       <div className="container footer-bottom">
-        © {new Date().getFullYear()} De mão em mão · Acervo cultural demonstrativo
+        © {new Date().getFullYear()} De ponto em ponto · {projeto.instituicao}
       </div>
     </footer>
   );

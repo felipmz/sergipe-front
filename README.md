@@ -1,4 +1,4 @@
-# De mão em mão — front-end React
+# De ponto em ponto — front-end React
 
 Protótipo navegável mobile-first inspirado nas diretrizes do documento `Projeto_sergipe.pdf`.
 
@@ -20,12 +20,15 @@ Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `np
 - `/vozes` e `/vozes/:id` — índice de perfis e páginas de pessoas
 - `/mapa` — explorador de localidades e lista acessível
 - `/o-fazer-no-presente` e `/artigos/:id` — editorial e artigos
-- `/sobre` — projeto e compromisso ético
-- `/privacidade` e `/acessibilidade` — páginas institucionais
+- `/sobre` — quem somos: projeto, equipe, fontes e sites de referência
+- `/contato` — fale conosco e como contribuir
+- `/privacidade` — termos de privacidade (LGPD)
+- `/acessibilidade` — acessibilidade
 
 ## Privacidade e segurança
 
-- Todos os registros são **dados demonstrativos**, sem nomes, entrevistas, áudios ou imagens reais de participantes.
+- As fichas de técnicas usam pesquisa documental, com a fonte indicada em cada uma. As vozes continuam **demonstrativas**, sem nomes, entrevistas, áudios ou imagens reais de participantes.
+- As fotos em `public/fotos/` são de licença livre (Wikimedia Commons). Autor, licença e link ficam em `fotos`, no `src/data.js`, e aparecem na legenda.
 - Não há bibliotecas de rastreamento, cookies de publicidade, serviços de fonte externa ou envio de formulários.
 - Preferências de leitura ficam em `localStorage` no dispositivo do visitante.
 - A localização pública é apresentada apenas em nível de município. O mapa é **esquemático**, não georreferenciado.
@@ -38,12 +41,13 @@ Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `np
 - `src/main.jsx`: ponto de entrada (monta o React e o roteador).
 - `src/App.jsx`: layout da aplicação (cabeçalho, conteúdo e rodapé).
 - `src/AppRoutes.jsx`: escolhe a página de acordo com o caminho.
-- `src/pages/`: uma página por arquivo (`Home`, `Catalogo`, `Tecnica`, `Vozes`, `Pessoa`, `Mapa`, `Fazer`, `Artigo`, `Sobre`, `Privacidade`, `Acessibilidade`).
-- `src/components/`: componentes reutilizáveis (`Header`, `Footer`, `Page`, cartões etc.).
+- `src/pages/`: uma página por arquivo (`Home`, `Catalogo`, `Tecnica`, `Vozes`, `Pessoa`, `Mapa`, `Fazer`, `Artigo`, `Sobre`, `Contato`, `Privacidade`, `Acessibilidade`).
+- `src/components/`: componentes reutilizáveis (`Header`, `Footer`, `Page`, `Photo`, cartões etc.).
 - `src/hooks/`: hooks próprios (`useReadingPreferences`).
 - `src/utils/`: funções auxiliares (`share`).
 - `src/nav.js`: itens do menu.
-- `src/data.js`: exemplos editoriais.
+- `src/data.js`: dados do projeto e da equipe, fotos com créditos, fontes, técnicas, vozes e artigos.
+- `public/fotos/`: fotos usadas no site.
 - `src/style.css`: tokens visuais e estilos responsivos.
 
 Este pacote é um front-end funcional de demonstração, não um produto pronto para produção nem uma garantia de conformidade de segurança/acessibilidade.

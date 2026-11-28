@@ -4,7 +4,9 @@ const nav = [
   ['/vozes', 'Vozes'],
   ['/mapa', 'Mapa'],
   ['/o-fazer-no-presente', 'O fazer no presente'],
-  ['/sobre', 'Sobre'],
+  ['/sobre', 'Quem somos'],
+  ['/contato', 'Fale conosco'],
+  ['/privacidade', 'LGPD'],
 ];
 
 export default nav;
