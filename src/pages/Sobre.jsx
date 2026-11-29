@@ -1,25 +1,33 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { projeto, equipe, fontes } from '../data';
 import Page from '../components/Page';
+import Placeholder from '../components/Placeholder';
 
 const sections = [
-  ['origem', 'Por que este projeto existe'],
+  ['projeto', 'O projeto'],
+  ['equipe', 'Quem é quem'],
   ['objetivos', 'O que queremos fazer'],
-  ['metodologia', 'Como trabalhamos'],
   ['etica', 'Compromisso ético'],
-  ['autoria', 'Autoria e agradecimentos'],
   ['fontes', 'Fontes e referências'],
-  ['contato', 'Contribua e fale conosco'],
-  ['licencas', 'Licenças e termos de uso'],
+  ['inspiracoes', 'Sites de referência'],
+];
+
+const inspiracoes = [
+  ['CRAB — Centro Sebrae de Referência do Artesanato Brasileiro', 'https://crab.sebrae.com.br/home'],
+  ['Iphan — Instituto do Patrimônio Histórico e Artístico Nacional', 'https://www.gov.br/iphan'],
+  ['Iphan em Sergipe', 'https://www.gov.br/iphan/pt-br/superintendencias/sergipe'],
+  ['Artesol — Artesanato Solidário', 'https://redeartesol.org.br/'],
+  ['Tobias Barreto: cidade é considerada capital nacional dos bordados (Unit)', 'https://portal.unit.br/blog/noticias/tobias-barreto-cidade-e-considerada-capital-nacional-do-bordados'],
 ];
 
 export default function Sobre() {
   return (
     <Page
-      eyebrow="O projeto"
-      title="Sobre o projeto"
-      intro="Documentar é escutar com cuidado. Preservar é reconhecer que os saberes pertencem às pessoas e às comunidades que os mantêm vivos."
+      eyebrow="Quem somos"
+      title="Um projeto feito à mão, como os saberes que ele conta"
+      intro={`O ${projeto.nome} nasceu como trabalho da disciplina ${projeto.disciplina}, no ${projeto.instituicao}. Queremos aproximar as pessoas dos bordados, rendas e crochês de Sergipe e de quem os faz.`}
     >
       <div className="container about-layout">
         <nav className="about-index" aria-label="Nesta página">
@@ -27,38 +35,46 @@ export default function Sobre() {
           {sections.map(([id, title]) => <a key={id} href={'#' + id}>{title}</a>)}
         </nav>
         <div className="prose about-prose">
-          <section id="origem">
-            <h2>Por que este projeto existe</h2>
-            <p>De mão em mão é uma proposta editorial dedicada à memória e à continuidade dos saberes manuais em Sergipe. A motivação autoral definitiva será publicada após aprovação da responsável pelo projeto.</p>
+          <section id="projeto">
+            <h2>O projeto</h2>
+            <p>Este é um projeto acadêmico, sem fins comerciais, desenvolvido por estudantes do {projeto.instituicao}, campus {projeto.campus}, em {projeto.periodo}, com orientação da professora {projeto.professora}.</p>
+            <Placeholder label="Foto do IFS: aguardando registro da equipe" />
+          </section>
+          <section id="equipe">
+            <h2>Quem é quem</h2>
+            <ul className="team-list">
+              {equipe.map((pessoa, i) => (
+                <li key={i}>
+                  <strong>{pessoa.nome}</strong>
+                  <span>{pessoa.papel}</span>
+                </li>
+              ))}
+            </ul>
           </section>
           <section id="objetivos">
             <h2>O que queremos fazer</h2>
-            <p>Reunir informações verificadas sobre técnicas, trajetórias, lugares e transformações do fazer manual, valorizando as pessoas como protagonistas de suas próprias histórias.</p>
-          </section>
-          <section id="metodologia">
-            <h2>Como trabalhamos</h2>
-            <p>Pesquisa, escuta, registro, checagem e revisão com participantes precedem a publicação. Cada ficha deverá informar fontes, autoria, data de atualização e estado de verificação.</p>
+            <p>Identificar e pesquisar manifestações do fazer manual em Sergipe, com destaque para o bordado, a renda e o crochê. Damos atenção especial ao interior do estado, como Divina Pastora, Tobias Barreto e Poço Redondo, e às pessoas que mantêm esses saberes vivos.</p>
+            <p>Bordar, rendar e fazer crochê foram, por muito tempo, trabalhos de mulheres, aprendidos em casa e passados entre gerações. Queremos contar essas histórias com afeto e mostrar que esses saberes continuam atuais, inclusive para quem busca concentração e um tempo longe das telas.</p>
           </section>
           <section id="etica">
             <h2>Compromisso ético</h2>
-            <p>O consentimento é específico, informado e revogável. Não publicamos endereços pessoais, contatos privados, dados sensíveis ou saberes reservados sem autorização expressa. Solicitações de correção ou retirada devem ter prioridade editorial.</p>
-            <Link to="/privacidade">Leia as diretrizes de privacidade <ArrowRight size={17} /></Link>
-          </section>
-          <section id="autoria">
-            <h2>Autoria e agradecimentos</h2>
-            <p>Créditos de autoria, orientação e colaboração serão incluídos após confirmação e autorização.</p>
+            <p>O consentimento é específico, informado e pode ser retirado a qualquer momento. Não publicamos endereços pessoais, contatos privados ou saberes reservados sem autorização expressa.</p>
+            <Link to="/privacidade">Leia os termos de privacidade (LGPD) <ArrowRight size={17} /></Link>
           </section>
           <section id="fontes">
             <h2>Fontes e referências</h2>
-            <p>As referências documentais e bibliográficas serão organizadas e vinculadas às respectivas publicações.</p>
+            <ul>
+              {Object.values(fontes).map((fonte) => <li key={fonte}>{fonte}</li>)}
+            </ul>
+            <p>As fotos de licença livre vêm do Wikimedia Commons, com autor e licença indicados em cada legenda.</p>
           </section>
-          <section id="contato">
-            <h2>Contribua e fale conosco</h2>
-            <p>Um canal de contato institucional será disponibilizado após definição do responsável pelo tratamento de mensagens. Nenhum formulário envia ou armazena dados neste protótipo.</p>
-          </section>
-          <section id="licencas">
-            <h2>Licenças e termos de uso</h2>
-            <p>As licenças serão atribuídas individualmente conforme os direitos de cada texto, fotografia, gravação e material cedido. O acervo não realiza vendas.</p>
+          <section id="inspiracoes">
+            <h2>Sites de referência</h2>
+            <ul>
+              {inspiracoes.map(([nome, url]) => (
+                <li key={url}><a href={url} target="_blank" rel="noreferrer">{nome}</a></li>
+              ))}
+            </ul>
           </section>
         </div>
       </div>

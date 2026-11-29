@@ -5,7 +5,7 @@ import { tecnicas } from '../data';
 import share from '../utils/share';
 import Page from '../components/Page';
 import Breadcrumb from '../components/Breadcrumb';
-import Placeholder from '../components/Placeholder';
+import Photo from '../components/Photo';
 import SectionHead from '../components/SectionHead';
 import TechniqueCard from '../components/TechniqueCard';
 
@@ -20,20 +20,18 @@ export default function Tecnica() {
       <Breadcrumb items={[['Catálogo', '/catalogo'], [item.nome]]} />
       <div className="detail-grid">
         <div>
-          <span className="eyebrow">{item.tipo} · {item.local}</span>
+          <span className="eyebrow">{item.tipo}{item.local && ' · ' + item.local}</span>
           <h1>{item.nome}</h1>
           <p className="lead">{item.resumo}</p>
-          <Placeholder label="Fotografia da técnica pendente de autorização" />
+          <Photo id={item.foto} label="Foto aguardando registro da equipe" />
           <section className="prose">
             <h2>Sobre este saber</h2>
-            <p>Esta página demonstra a estrutura prevista para uma ficha de técnica. O conteúdo definitivo deverá ser produzido com pesquisa de campo, identificação das fontes, revisão editorial e autorização de publicação.</p>
-            <h2>Como se faz</h2>
-            <p>O registro final poderá apresentar materiais, ferramentas, etapas, variações locais e formas de transmissão, respeitando conhecimentos que participantes prefiram manter reservados.</p>
+            <p>{item.texto}</p>
             <h2>Memória e transmissão</h2>
-            <p>As informações sobre trajetórias e práticas serão incluídas somente depois de verificadas com as pessoas participantes.</p>
+            <p>Esses saberes costumam ser aprendidos em casa, olhando e repetindo o gesto de quem já sabe. Por muito tempo foram trabalho de mulheres, feito entre as tarefas do dia e, muitas vezes, fonte de renda da família. Histórias de quem faz serão incluídas aqui depois de entrevistas autorizadas.</p>
             <details>
-              <summary>Fontes, metodologia e verificação <ChevronDown size={18} /></summary>
-              <p>Estado: demonstração. Não há entrevistas, registros fotográficos ou referências de campo associados a esta ficha.</p>
+              <summary>Fontes <ChevronDown size={18} /></summary>
+              <p>{item.fonte}</p>
             </details>
           </section>
         </div>
@@ -45,11 +43,9 @@ export default function Tecnica() {
             <dt>Categoria</dt>
             <dd>{item.tipo}</dd>
             <dt>Município de referência</dt>
-            <dd>{item.local}</dd>
+            <dd>{item.local || 'Não indicado nas fontes'}</dd>
             <dt>Situação</dt>
-            <dd>Exemplo não verificado</dd>
-            <dt>Autorização de mídia</dt>
-            <dd>Não disponível</dd>
+            <dd>Pesquisa documental, sem pesquisa de campo</dd>
           </dl>
           <button className="share-button" onClick={() => share()}>
             <Share2 size={18} /> Compartilhar página

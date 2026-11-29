@@ -6,8 +6,9 @@ import Page from '../components/Page';
 
 export default function Mapa() {
   const [selected, setSelected] = useState('Todos');
-  const locais = [...new Set(tecnicas.map((t) => t.local))];
-  const list = tecnicas.filter((t) => selected === 'Todos' || t.local === selected);
+  const comLocal = tecnicas.filter((t) => t.local);
+  const locais = [...new Set(comLocal.map((t) => t.local))];
+  const list = comLocal.filter((t) => selected === 'Todos' || t.local === selected);
 
   return (
     <Page
@@ -35,7 +36,7 @@ export default function Mapa() {
               <option>Todos</option>
               {locais.map((x) => <option key={x}>{x}</option>)}
             </select>
-            <p className="result-count" role="status">{list.length} registros demonstrativos</p>
+            <p className="result-count" role="status">{list.length} {list.length === 1 ? 'registro' : 'registros'}</p>
             <div className="location-list">
               {list.map((t) => (
                 <Link key={t.id} to={'/catalogo/' + t.id}>

@@ -12,6 +12,7 @@ import Fazer from './pages/Fazer';
 import Artigo from './pages/Artigo';
 import Sobre from './pages/Sobre';
 import Privacidade from './pages/Privacidade';
+import Contato from './pages/Contato';
 import Acessibilidade from './pages/Acessibilidade';
 
 export default function AppRoutes() {
@@ -26,6 +27,7 @@ export default function AppRoutes() {
   if (path === '/o-fazer-no-presente') return <Fazer />;
   if (path.startsWith('/artigos/')) return <Artigo />;
   if (path === '/sobre') return <Sobre />;
+  if (path === '/contato') return <Contato />;
   if (path === '/privacidade') return <Privacidade />;
   if (path === '/acessibilidade') return <Acessibilidade />;
 

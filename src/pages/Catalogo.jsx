@@ -11,7 +11,7 @@ export default function Catalogo() {
   const [filters, setFilters] = useState(false);
 
   const tipos = ['Todas', ...new Set(tecnicas.map((x) => x.tipo))];
-  const locais = ['Todos', ...new Set(tecnicas.map((x) => x.local))];
+  const locais = ['Todos', ...new Set(tecnicas.map((x) => x.local).filter(Boolean))];
   const filtered = tecnicas.filter(
     (x) =>
       (x.nome + ' ' + x.resumo + ' ' + x.local + ' ' + x.tipo).toLowerCase().includes(q.toLowerCase()) &&
@@ -23,7 +23,7 @@ export default function Catalogo() {
     <Page
       eyebrow="Acervo de técnicas"
       title="Catálogo de saberes"
-      intro="Conheça técnicas, materiais, pessoas e lugares. Os registros desta demonstração são exemplos editoriais, não fichas verificadas."
+      intro="Bordados, rendas e crochês de Sergipe. As fichas trazem informações de pesquisa documental, com as fontes indicadas em cada uma."
     >
       <section className="container section compact">
         <div className="search-bar">
