@@ -10,7 +10,7 @@ export default function Footer() {
         <div>
           <div className="footer-logo">de ponto em ponto</div>
           <p>{projeto.slogan}. Bordados, rendas e crochês que contam a história de Sergipe.</p>
-          <p className="muted-light">Projeto acadêmico da disciplina {projeto.disciplina}, {projeto.instituicao}.</p>
+          <p className="muted-light">Projeto acadêmico do {projeto.instituicao}.</p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -20,7 +20,8 @@ export default function Footer() {
         </div>
         <div>
           <h3>Fale conosco</h3>
-          <a href={'mailto:' + projeto.email}>{projeto.email}</a>
+          {projeto.email ? <a href={'mailto:' + projeto.email}>{projeto.email}</a>
+            : <Link to="/contato">Como contribuir</Link>}
           <Link to="/privacidade">Privacidade e LGPD</Link>
           <Link to="/acessibilidade">Acessibilidade</Link>
           <p>Sem publicidade e sem cadastro.</p>

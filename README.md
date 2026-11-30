@@ -13,6 +13,14 @@ npm run dev
 
 Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `npm run build`.
 
+## Dados da equipe e fotos
+
+- Defina `VITE_CONTATO_EMAIL` no ambiente de publicação ou em `.env.local` para habilitar os links de e-mail em Contato, LGPD e no rodapé. Informe um endereço público da equipe.
+- Complete `projeto` e `equipe` em `src/data.js` quando os dados acadêmicos e o `papel` de cada integrante estiverem confirmados.
+- Para incluir um retrato no “Quem somos”, salve a imagem em `public/fotos/equipe/` e preencha o campo `foto` do integrante em `src/data.js`.
+- Salve as fotos em `public/fotos/` e registre em `fotos`, em `src/data.js`, o caminho `src` (por exemplo, `/fotos/divina-pastora.jpg`), o texto alternativo `alt`, a `legenda` e o `credito`. Informe `url` e `licenca` quando se aplicarem.
+- As chaves `rendaIrlandesa`, `redende` e `ifs` estão prontas para receber os registros. Atualize `maosCroche`, `tobiasBarreto`, `pontoCruz` ou `crocheToalha` para trocar as fotos já exibidas.
+
 ## Rotas
 
 - `/` — Início
@@ -28,7 +36,7 @@ Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `np
 ## Privacidade e segurança
 
 - As fichas de técnicas usam pesquisa documental, com a fonte indicada em cada uma. As vozes continuam **demonstrativas**, sem nomes, entrevistas, áudios ou imagens reais de participantes.
-- As fotos em `public/fotos/` são de licença livre (Wikimedia Commons). Autor, licença e link ficam em `fotos`, no `src/data.js`, e aparecem na legenda.
+- As fotos do Wikimedia Commons exibem autor, licença e link na legenda. Os retratos em `public/fotos/equipe/` foram enviados pela equipe.
 - Não há bibliotecas de rastreamento, cookies de publicidade, serviços de fonte externa ou envio de formulários.
 - Preferências de leitura ficam em `localStorage` no dispositivo do visitante.
 - A localização pública é apresentada apenas em nível de município. O mapa é **esquemático**, não georreferenciado.

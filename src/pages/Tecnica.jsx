@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { ChevronDown, Share2 } from 'lucide-react';
-import { tecnicas } from '../data';
+import { fotos, tecnicas } from '../data';
 import share from '../utils/share';
 import Page from '../components/Page';
 import Breadcrumb from '../components/Breadcrumb';
@@ -23,15 +23,22 @@ export default function Tecnica() {
           <span className="eyebrow">{item.tipo}{item.local && ' · ' + item.local}</span>
           <h1>{item.nome}</h1>
           <p className="lead">{item.resumo}</p>
-          <Photo id={item.foto} label="Foto aguardando registro da equipe" />
+          {fotos[item.foto] && <Photo id={item.foto} />}
           <section className="prose">
             <h2>Sobre este saber</h2>
             <p>{item.texto}</p>
             <h2>Memória e transmissão</h2>
-            <p>Esses saberes costumam ser aprendidos em casa, olhando e repetindo o gesto de quem já sabe. Por muito tempo foram trabalho de mulheres, feito entre as tarefas do dia e, muitas vezes, fonte de renda da família. Histórias de quem faz serão incluídas aqui depois de entrevistas autorizadas.</p>
+            <p>Os pontos se aprendem observando quem já sabe, repetindo os gestos e tirando dúvidas. O trabalho de muitas mulheres nessas técnicas reúne aprendizagem em família, criação e sustento.</p>
             <details>
               <summary>Fontes <ChevronDown size={18} /></summary>
               <p>{item.fonte}</p>
+              {item.referencias && (
+                <ul>
+                  {item.referencias.map(([nome, url]) => (
+                    <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{nome}</a></li>
+                  ))}
+                </ul>
+              )}
             </details>
           </section>
         </div>

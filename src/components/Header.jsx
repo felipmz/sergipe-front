@@ -16,7 +16,7 @@ export default function Header({ menu, reading, onToggleMenu, onToggleReading })
           <span>
             de ponto<br />
             <em>em ponto</em>
-            <small>Bordados e rendas de Sergipe</small>
+            <small>Saberes têxteis de Sergipe</small>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Navegação principal">
