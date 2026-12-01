@@ -27,6 +27,15 @@ export default function Artigo() {
             {a.fotos.map((foto) => <Photo key={foto} id={foto} />)}
           </div>
         )}
+        {a.secoes?.map(({ titulo, texto, fotos }) => (
+          <section key={titulo}>
+            <h2>{titulo}</h2>
+            {texto && <p>{texto}</p>}
+            <div className="photo-gallery">
+              {fotos.map((foto) => <Photo key={foto} id={foto} />)}
+            </div>
+          </section>
+        ))}
         {(a.fonte || a.referencias?.length > 0) && (
           <details>
             <summary>Notas e referências <ChevronDown size={18} /></summary>

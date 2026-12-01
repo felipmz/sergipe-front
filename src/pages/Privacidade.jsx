@@ -14,14 +14,14 @@ export default function Privacidade() {
         <p>O site é um projeto acadêmico de estudantes do {projeto.instituicao}. A equipe do De ponto em ponto recebe e avalia as contribuições para o acervo.</p>
 
         <h2>2. Dados de quem visita o site</h2>
-        <p>As opções de leitura, como tamanho do texto, contraste e redução de movimento, ficam salvas no seu navegador. Você pode apagar essas preferências limpando os dados do site no navegador. As referências externas abrem páginas regidas por seus próprios avisos de privacidade.</p>
+        <p>O site é um acervo de consulta, sem cadastro ou formulário próprio. As opções de leitura, como tamanho do texto, contraste e redução de movimento, ficam salvas no seu navegador. Você pode apagá-las limpando os dados do site. Quando você abre uma referência externa ou usa o Gmail para escrever à equipe, o serviço acessado tem seu próprio aviso de privacidade.</p>
 
         <h2>3. Dados de quem participa</h2>
-        <p>Quando você escreve à equipe, ela recebe seu endereço de e-mail e os dados que você decidir incluir na mensagem e nos anexos. Antes de publicar nomes, fotos, áudios ou relatos, a equipe solicita autorização específica para a publicação no site.</p>
-        <p>As referências de localização nas fichas do acervo indicam o estado ou, quando pertinente, o município. Ao contribuir, envie apenas os dados necessários para a equipe compreender seu relato e responder.</p>
+        <p>Quando você envia uma contribuição por e-mail, a equipe recebe seu endereço, sua mensagem e os anexos que você escolheu compartilhar. O endereço do remetente é usado para responder à contribuição.</p>
+        <p>Antes de incluir uma contribuição no acervo público, a equipe combina com a pessoa quais fotos, trechos de relatos ou gravações poderão aparecer e qual nome deve constar no crédito. As fichas indicam apenas o estado ou o município, quando pertinente. Endereços residenciais, telefones pessoais e documentos ficam fora das fichas.</p>
 
         <h2>4. Para que usamos os dados</h2>
-        <p>A equipe usa as informações recebidas para responder às mensagens, avaliar contribuições e, quando autorizado, divulgar os materiais no acervo público do projeto.</p>
+        <p>O acervo documenta e divulga bordados, rendas, crochês e outros fazeres manuais em Sergipe. A equipe usa as informações recebidas para responder às mensagens, avaliar contribuições e publicar somente o material autorizado. Se quiser rever o crédito, corrigir um relato ou retirar uma contribuição, fale com a equipe pelo endereço abaixo.</p>
 
         <h2>5. Seus direitos</h2>
         <p>O art. 18 da <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm">Lei Geral de Proteção de Dados</a> prevê, entre outros, os direitos de:</p>
