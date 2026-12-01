@@ -16,8 +16,10 @@ export default function Contato() {
           <Mail size={28} />
           <div>
             <strong>E-mail da equipe</strong>
-            {projeto.email ? <p><a href={'mailto:' + projeto.email}>{projeto.email}</a></p>
-              : <p>O endereço de contato será divulgado aqui após confirmação da equipe.</p>}
+            <p>
+              <a className="email-address" href={projeto.gmailUrl} target="_blank" rel="noopener noreferrer">{projeto.email}</a>
+            </p>
+            <a className="email-client-link" href={'mailto:' + projeto.email}>Usar aplicativo de e-mail</a>
           </div>
         </div>
         <h2>Como contribuir</h2>

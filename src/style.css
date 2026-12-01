@@ -134,8 +134,14 @@
   background: #71321e;
 }
 
-.contact-box a {
+.email-address {
   overflow-wrap: anywhere;
+}
+
+.email-client-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: .85rem;
 }
 
 .project-details {

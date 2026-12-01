@@ -73,7 +73,7 @@ export default function Sobre() {
           </section>
           <section id="objetivos">
             <h2>O que queremos fazer</h2>
-            <p>Nosso objetivo é identificar, pesquisar e divulgar técnicas de bordado, renda e crochê presentes em Sergipe, com atenção ao interior. O catálogo reúne exemplos de Divina Pastora, Tobias Barreto, Poço Redondo e Poço Verde.</p>
+            <p>Nosso objetivo é identificar, pesquisar e divulgar técnicas de bordado, renda e crochê presentes em Sergipe, com atenção ao interior. O catálogo reúne referências sobre essas técnicas e registros fotográficos de peças do acervo.</p>
           </section>
           <section id="etica">
             <h2>Compromisso ético</h2>

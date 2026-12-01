@@ -18,7 +18,7 @@ export default function Privacidade() {
 
         <h2>3. Dados de quem participa</h2>
         <p>Quando você escreve à equipe, ela recebe seu endereço de e-mail e os dados que você decidir incluir na mensagem e nos anexos. Antes de publicar nomes, fotos, áudios ou relatos, a equipe solicita autorização específica para a publicação no site.</p>
-        <p>Nas fichas do acervo, as referências de localização são apresentadas em nível de município. Ao contribuir, envie apenas os dados necessários para a equipe compreender seu relato e responder.</p>
+        <p>As referências de localização nas fichas do acervo indicam o estado ou, quando pertinente, o município. Ao contribuir, envie apenas os dados necessários para a equipe compreender seu relato e responder.</p>
 
         <h2>4. Para que usamos os dados</h2>
         <p>A equipe usa as informações recebidas para responder às mensagens, avaliar contribuições e, quando autorizado, divulgar os materiais no acervo público do projeto.</p>
@@ -32,8 +32,10 @@ export default function Privacidade() {
           <li>saber com quem os dados foram compartilhados;</li>
           <li>revogar o consentimento e pedir a retirada do seu conteúdo do site.</li>
         </ul>
-        {projeto.email ? <p>Para exercer esses direitos, escreva para <a href={'mailto:' + projeto.email}>{projeto.email}</a>.</p>
-          : <p>O canal para essas solicitações será divulgado após confirmação do e-mail da equipe.</p>}
+        <p>
+          Para exercer esses direitos, escreva para{' '}
+          <a className="email-address" href={projeto.gmailUrl} target="_blank" rel="noopener noreferrer">{projeto.email}</a>.
+        </p>
 
         <h2>6. Por quanto tempo guardamos</h2>
         <p>Os dados são mantidos pelo tempo necessário às finalidades descritas neste aviso, observadas as hipóteses de conservação previstas na LGPD.</p>

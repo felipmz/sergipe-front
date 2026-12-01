@@ -64,8 +64,8 @@ export default function Tecnica() {
             <dd>{item.nome}</dd>
             <dt>Categoria</dt>
             <dd>{item.tipo}</dd>
-            <dt>Município de referência</dt>
-            <dd>{item.local || 'Não indicado nas fontes'}</dd>
+            <dt>Referência geográfica</dt>
+            <dd>{item.local || 'Sergipe'}</dd>
             <dt>Situação</dt>
             <dd>{item.relato ? 'Pesquisa documental e relato da equipe' : 'Pesquisa documental, sem pesquisa de campo'}</dd>
           </dl>

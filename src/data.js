@@ -2,6 +2,8 @@
 // as vozes continuam demonstrativas até haver entrevistas autorizadas.
 
 // Preencha os campos quando a equipe confirmar os dados.
+const emailDoProjeto = import.meta.env.VITE_CONTATO_EMAIL?.trim() || 'depontoempontosaberetexteis@gmail.com';
+
 export const projeto = {
   nome: 'De ponto em ponto',
   slogan: 'Faça parte da nossa história',
@@ -11,7 +13,8 @@ export const projeto = {
   instituicao: 'Instituto Federal de Sergipe (IFS)',
   campus: 'Lagarto',
   periodo: '',
-  email: import.meta.env.VITE_CONTATO_EMAIL?.trim() || '',
+  email: emailDoProjeto,
+  gmailUrl: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(emailDoProjeto),
 };
 
 export const equipe = [
@@ -49,7 +52,12 @@ export const equipe = [
 export const fotos = {
   rendaIrlandesa: null,
   redende: null,
-  ifs: null,
+  ifs: {
+    src: '/fotos/ifs-campus-lagarto.webp',
+    alt: 'Fachada do IFS Campus Lagarto, com arcos, cobogós e palmeiras à frente',
+    legenda: 'Fachada do Instituto Federal de Sergipe, Campus Lagarto',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
   maosCroche: {
     src: '/fotos/maos-croche.jpg',
     alt: 'Mãos de uma senhora fazendo crochê com linha branca',
@@ -177,10 +185,10 @@ export const referencias = {
   rendeiras: ['Rede Artesol · Associação de rendeiras de Divina Pastora', 'https://redeartesol.org.br/rede/asderen/'],
   feira: ['Assembleia Legislativa de Sergipe · Feira da Coruja', 'https://al.se.leg.br/feiras-livres-contribuem-com-a-economia-local-fortalecem-a-cultura-em-sergipe/'],
   poloTextil: ['Governo de Sergipe · Polo têxtil de Tobias Barreto', 'https://sergipe.se.gov.br/vge/noticia/tobias_barreto_fortalece_vocacao_textil_com_industrias_incentivadas_pelo_governo_de_sergipe'],
-  croche: ['Governo de Sergipe · Crochê de Poço Verde na Fenacce', 'https://www.se.gov.br/vge/noticia/sergipe_alcanca_2_posicao_no_ranking_de_vendas_da_6_fenacce'],
+  croche: ['Governo de Sergipe · Artesanato sergipano na Fenacce', 'https://www.se.gov.br/vge/noticia/sergipe_alcanca_2_posicao_no_ranking_de_vendas_da_6_fenacce'],
 };
 
-// `local` vazio quando a fonte não indica um município específico.
+// `local` vazio para fichas com recorte estadual.
 export const tecnicas = [
   {
     id: 'renda-irlandesa',
@@ -239,9 +247,9 @@ export const tecnicas = [
     id: 'croche',
     nome: 'Crochê',
     tipo: 'Crochê',
-    local: 'Poço Verde',
+    local: '',
     resumo: 'Com uma agulha e sucessivas laçadas, surgem toalhas, colchas e outras peças para a casa.',
-    texto: 'No crochê, uma agulha com gancho puxa a linha de uma laçada para a próxima. Conforme os pontos se repetem, a peça ganha forma. Em Poço Verde, a técnica aparece em peças para mesa posta como as que a artesã Elaine Santana apresentou na Feira Nacional de Artesanato e Cultura do Ceará, em 2024.',
+    texto: 'No crochê, uma agulha com gancho puxa a linha de uma laçada para a próxima. Conforme os pontos se repetem, a peça ganha forma. Em Sergipe, a técnica está presente no cotidiano das famílias e também nas feiras de artesanato, em peças como toalhas, jogos americanos e outras peças para a casa.',
     fonte: fontes.baseConceitual + ' p. 41.',
     referencias: [referencias.croche],
     foto: 'crochePecaClara',
@@ -300,7 +308,7 @@ export const artigos = [
     paragrafos: [
       'Muitas mulheres aprenderam a bordar, rendar ou crochetar em casa e fizeram desses saberes uma fonte de renda. Em Divina Pastora, o trabalho das rendeiras mostra como aprender, criar e ensinar podem fazer parte de um mesmo ofício.',
       'Para quem passa boa parte do dia diante de uma tela, começar uma peça de crochê pode ser um jeito de mudar o ritmo. Contar as laçadas e acertar a tensão da linha pede atenção ao que acontece nas mãos. Aprender em companhia ainda dá espaço para trocar dicas e ouvir as histórias de quem já faz.',
-      'Esses saberes também encontram espaço nas feiras. Em 2024, a artesã Elaine Santana, de Poço Verde, apresentou peças de crochê para mesa posta na Fenacce, no Ceará.',
+      'Esses saberes também encontram espaço nas feiras. Em 2024, o crochê esteve entre as técnicas apresentadas por artesãs de Sergipe na Feira Nacional de Artesanato e Cultura (Fenacce).',
     ],
     referencias: [referencias.iphan, referencias.croche],
   },
