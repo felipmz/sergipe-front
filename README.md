@@ -15,11 +15,11 @@ Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `np
 
 ## Dados da equipe e fotos
 
-- Defina `VITE_CONTATO_EMAIL` no ambiente de publicação ou em `.env.local` para habilitar os links de e-mail em Contato, LGPD e no rodapé. Informe um endereço público da equipe.
+- O e-mail público em `projeto.email` aparece em Contato, LGPD e no rodapé. O ambiente de publicação pode substituir o endereço com `VITE_CONTATO_EMAIL`.
 - Complete `projeto` e `equipe` em `src/data.js` quando os dados acadêmicos e o `papel` de cada integrante estiverem confirmados.
 - Para incluir um retrato no “Quem somos”, salve a imagem em `public/fotos/equipe/` e preencha o campo `foto` do integrante em `src/data.js`.
 - Salve as fotos em `public/fotos/` e registre em `fotos`, em `src/data.js`, o caminho `src` (por exemplo, `/fotos/divina-pastora.jpg`), o texto alternativo `alt`, a `legenda` e o `credito`. Informe `url` e `licenca` quando se aplicarem.
-- As chaves `rendaIrlandesa`, `redende` e `ifs` estão prontas para receber os registros. Nas fichas do catálogo, `foto` define a miniatura do cartão e `fotos` reúne as imagens da galeria, quando houver.
+- As chaves `rendaIrlandesa` e `redende` estão prontas para receber os registros. Nas fichas do catálogo, `foto` define a miniatura do cartão e `fotos` reúne as imagens da galeria, quando houver.
 
 ## Rotas
 

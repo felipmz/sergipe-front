@@ -17,7 +17,7 @@ export default function Home() {
             <h1>
               Cada <em>ponto</em> guarda uma história.
             </h1>
-            <p>Conheça o bordado, a renda e o crochê em Sergipe, com atenção às artesãs e aos saberes do interior. Comece pelos pontos de Divina Pastora, Tobias Barreto, Poço Redondo e Poço Verde.</p>
+            <p>Conheça o bordado, a renda e o crochê em Sergipe pelas histórias das artesãs, pelos saberes do interior e pelas peças fotografadas pela equipe.</p>
             <div className="button-row">
               <Link className="btn" to="/catalogo">Explorar o catálogo <ArrowRight size={18} /></Link>
               <Link className="btn secondary" to="/contato">{projeto.slogan}</Link>

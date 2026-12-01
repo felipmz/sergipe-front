@@ -20,8 +20,7 @@ export default function Footer() {
         </div>
         <div>
           <h3>Fale conosco</h3>
-          {projeto.email ? <a href={'mailto:' + projeto.email}>{projeto.email}</a>
-            : <Link to="/contato">Como contribuir</Link>}
+          <a className="email-address" href={projeto.gmailUrl} target="_blank" rel="noopener noreferrer">{projeto.email}</a>
           <Link to="/privacidade">Privacidade e LGPD</Link>
           <Link to="/acessibilidade">Acessibilidade</Link>
           <p>Sem publicidade e sem cadastro.</p>
