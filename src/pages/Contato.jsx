@@ -16,18 +16,19 @@ export default function Contato() {
           <Mail size={28} />
           <div>
             <strong>E-mail da equipe</strong>
-            <p><a href={'mailto:' + projeto.email}>{projeto.email}</a></p>
+            {projeto.email ? <p><a href={'mailto:' + projeto.email}>{projeto.email}</a></p>
+              : <p>O endereço de contato será divulgado aqui após confirmação da equipe.</p>}
           </div>
         </div>
         <h2>Como contribuir</h2>
         <ul>
           <li>Conte qual técnica você conhece, onde aprendeu e com quem.</li>
           <li>Envie fotos de peças ou do trabalho em andamento, dizendo quem fez e quem fotografou.</li>
-          <li>Indique bordadeiras, rendeiras e associações que gostariam de participar.</li>
+          <li>Convide bordadeiras, rendeiras, crocheteiras e associações a entrar em contato.</li>
           <li>Aponte erros ou informações que precisam ser corrigidas.</li>
         </ul>
         <h2>Antes de enviar</h2>
-        <p>Só publicamos nomes, fotos e relatos com autorização de quem aparece neles. Você pode pedir a correção ou a retirada do seu conteúdo a qualquer momento pelo mesmo e-mail.</p>
+        <p>Se quiser contribuir com fotos ou relatos de outras pessoas, pergunte primeiro se elas concordam. A equipe confirma a autorização para publicar com quem produziu os materiais e com quem aparece neles.</p>
         <Link to="/privacidade">Veja como tratamos seus dados (LGPD) <ArrowRight size={17} /></Link>
       </div>
     </Page>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Route, Routes } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Page from './components/Page';
 import Home from './pages/Home';
@@ -16,24 +16,25 @@ import Contato from './pages/Contato';
 import Acessibilidade from './pages/Acessibilidade';
 
 export default function AppRoutes() {
-  const path = useLocation().pathname;
-
-  if (path === '/') return <Home />;
-  if (path === '/catalogo') return <Catalogo />;
-  if (path.startsWith('/catalogo/')) return <Tecnica />;
-  if (path === '/vozes') return <Vozes />;
-  if (path.startsWith('/vozes/')) return <Pessoa />;
-  if (path === '/mapa') return <Mapa />;
-  if (path === '/o-fazer-no-presente') return <Fazer />;
-  if (path.startsWith('/artigos/')) return <Artigo />;
-  if (path === '/sobre') return <Sobre />;
-  if (path === '/contato') return <Contato />;
-  if (path === '/privacidade') return <Privacidade />;
-  if (path === '/acessibilidade') return <Acessibilidade />;
-
   return (
-    <Page title="Página não encontrada" intro="Este caminho não está disponível.">
-      <Link className="btn" to="/">Voltar ao início <ArrowRight size={17} /></Link>
-    </Page>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/catalogo" element={<Catalogo />} />
+      <Route path="/catalogo/:id" element={<Tecnica />} />
+      <Route path="/vozes" element={<Vozes />} />
+      <Route path="/vozes/:id" element={<Pessoa />} />
+      <Route path="/mapa" element={<Mapa />} />
+      <Route path="/o-fazer-no-presente" element={<Fazer />} />
+      <Route path="/artigos/:id" element={<Artigo />} />
+      <Route path="/sobre" element={<Sobre />} />
+      <Route path="/contato" element={<Contato />} />
+      <Route path="/privacidade" element={<Privacidade />} />
+      <Route path="/acessibilidade" element={<Acessibilidade />} />
+      <Route path="*" element={
+        <Page title="Página não encontrada" intro="Este caminho não está disponível.">
+          <Link className="btn" to="/">Voltar ao início <ArrowRight size={17} /></Link>
+        </Page>
+      } />
+    </Routes>
   );
 }

@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import { artigos } from '../data';
 import Page from '../components/Page';
 import Breadcrumb from '../components/Breadcrumb';
-import Placeholder from '../components/Placeholder';
+import Photo from '../components/Photo';
 
 export default function Artigo() {
   const { id } = useParams();
@@ -18,16 +18,28 @@ export default function Artigo() {
       <span className="eyebrow">{a.eixo}</span>
       <h1>{a.titulo}</h1>
       <p className="lead">{a.resumo}</p>
-      <div className="article-meta">Texto demonstrativo · Aguardando pesquisa e autoria</div>
-      <Placeholder label="Imagem de abertura pendente" />
+      {a.autora && <p className="source">Texto de {a.autora}</p>}
+      {a.foto && <Photo id={a.foto} />}
       <div className="prose">
-        <h2>Um convite à reflexão</h2>
-        <p>Esta é a estrutura editorial do artigo. A versão publicada apresentará argumentos, relatos autorizados e referências verificáveis, distinguindo pesquisa de opinião.</p>
-        <p>O trabalho manual é também trabalho, conhecimento e experiência social. Documentá-lo exige atenção ao contexto, à remuneração, às transformações e às vozes de quem o pratica.</p>
-        <details>
-          <summary>Notas e referências <ChevronDown size={18} /></summary>
-          <p>Fontes e referências serão adicionadas após apuração editorial.</p>
-        </details>
+        {a.paragrafos.map((paragrafo) => <p key={paragrafo}>{paragrafo}</p>)}
+        {a.fotos?.length > 0 && (
+          <div className="photo-gallery">
+            {a.fotos.map((foto) => <Photo key={foto} id={foto} />)}
+          </div>
+        )}
+        {(a.fonte || a.referencias?.length > 0) && (
+          <details>
+            <summary>Notas e referências <ChevronDown size={18} /></summary>
+            {a.fonte && <p>{a.fonte}</p>}
+            {a.referencias && (
+              <ul>
+                {a.referencias.map(([nome, url]) => (
+                  <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{nome}</a></li>
+                ))}
+              </ul>
+            )}
+          </details>
+        )}
         <h2>Continue lendo</h2>
         {artigos.filter((x) => x.id !== id).slice(0, 2).map((x) => (
           <p key={x.id}>
