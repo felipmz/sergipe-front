@@ -23,12 +23,27 @@ export default function Tecnica() {
           <span className="eyebrow">{item.tipo}{item.local && ' · ' + item.local}</span>
           <h1>{item.nome}</h1>
           <p className="lead">{item.resumo}</p>
-          {fotos[item.foto] && <Photo id={item.foto} />}
+          {fotos[item.foto] && !item.fotos?.includes(item.foto) && <Photo id={item.foto} />}
           <section className="prose">
             <h2>Sobre este saber</h2>
             <p>{item.texto}</p>
-            <h2>Memória e transmissão</h2>
-            <p>Os pontos se aprendem observando quem já sabe, repetindo os gestos e tirando dúvidas. O trabalho de muitas mulheres nessas técnicas reúne aprendizagem em família, criação e sustento.</p>
+            {item.relato ? (
+              <>
+                <h2>{item.relato.titulo}</h2>
+                <p className="source">Texto de {item.relato.autora}</p>
+                {item.relato.paragrafos.map((paragrafo) => <p key={paragrafo}>{paragrafo}</p>)}
+              </>
+            ) : (
+              <>
+                <h2>Memória e transmissão</h2>
+                <p>Os pontos se aprendem observando quem já sabe, repetindo os gestos e tirando dúvidas. O trabalho de muitas mulheres nessas técnicas reúne aprendizagem em família, criação e sustento.</p>
+              </>
+            )}
+            {item.fotos?.length > 0 && (
+              <div className="photo-gallery">
+                {item.fotos.map((foto) => <Photo key={foto} id={foto} />)}
+              </div>
+            )}
             <details>
               <summary>Fontes <ChevronDown size={18} /></summary>
               <p>{item.fonte}</p>
@@ -52,7 +67,7 @@ export default function Tecnica() {
             <dt>Município de referência</dt>
             <dd>{item.local || 'Não indicado nas fontes'}</dd>
             <dt>Situação</dt>
-            <dd>Pesquisa documental, sem pesquisa de campo</dd>
+            <dd>{item.relato ? 'Pesquisa documental e relato da equipe' : 'Pesquisa documental, sem pesquisa de campo'}</dd>
           </dl>
           <button className="share-button" onClick={() => share()}>
             <Share2 size={18} /> Compartilhar página

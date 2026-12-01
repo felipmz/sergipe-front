@@ -18,20 +18,28 @@ export default function Artigo() {
       <span className="eyebrow">{a.eixo}</span>
       <h1>{a.titulo}</h1>
       <p className="lead">{a.resumo}</p>
-      <Photo id={a.foto} />
+      {a.autora && <p className="source">Texto de {a.autora}</p>}
+      {a.foto && <Photo id={a.foto} />}
       <div className="prose">
         {a.paragrafos.map((paragrafo) => <p key={paragrafo}>{paragrafo}</p>)}
-        <details>
-          <summary>Notas e referências <ChevronDown size={18} /></summary>
-          {a.fonte && <p>{a.fonte}</p>}
-          {a.referencias && (
-            <ul>
-              {a.referencias.map(([nome, url]) => (
-                <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{nome}</a></li>
-              ))}
-            </ul>
-          )}
-        </details>
+        {a.fotos?.length > 0 && (
+          <div className="photo-gallery">
+            {a.fotos.map((foto) => <Photo key={foto} id={foto} />)}
+          </div>
+        )}
+        {(a.fonte || a.referencias?.length > 0) && (
+          <details>
+            <summary>Notas e referências <ChevronDown size={18} /></summary>
+            {a.fonte && <p>{a.fonte}</p>}
+            {a.referencias && (
+              <ul>
+                {a.referencias.map(([nome, url]) => (
+                  <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{nome}</a></li>
+                ))}
+              </ul>
+            )}
+          </details>
+        )}
         <h2>Continue lendo</h2>
         {artigos.filter((x) => x.id !== id).slice(0, 2).map((x) => (
           <p key={x.id}>

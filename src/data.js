@@ -21,8 +21,17 @@ export const equipe = [
     foto: '/fotos/equipe/adrielly.jpg',
     enquadramento: '50% 48%',
   },
-  { nome: 'Felipe Barbosa Brito', papel: 'Gerência de Projeto' },
-  { nome: 'Felipe Menezes da Silva', papel: 'UX/UI Design e Identidade Visual' },
+  {
+    nome: 'Felipe Barbosa Brito',
+    papel: 'Gerência de Projeto',
+    foto: '/fotos/equipe/felipe-barbosa.jpg',
+  },
+  {
+    nome: 'Felipe Menezes da Silva',
+    papel: 'UX/UI Design e Identidade Visual',
+    foto: '/fotos/equipe/felipe-menezes.jpg',
+    enquadramento: '50% 15%',
+  },
   {
     nome: 'José Herbert Andrade Silva',
     papel: 'Desenvolvimento Web',
@@ -36,7 +45,7 @@ export const equipe = [
   },
 ];
 
-// Fotos de licença livre (Wikimedia Commons). Substituir por registros da equipe quando houver.
+// Fotografias do acervo com créditos e licenças quando aplicáveis.
 export const fotos = {
   rendaIrlandesa: null,
   redende: null,
@@ -81,13 +90,71 @@ export const fotos = {
     licenca: 'CC BY-SA 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:Cross-stich-in-progress.jpg',
   },
-  crocheToalha: {
-    src: '/fotos/croche-toalha.jpg',
-    alt: 'Detalhe de toalha de crochê com linhas coloridas',
-    legenda: 'Toalha de crochê, imagem ilustrativa',
-    credito: 'Salil Kumar Mukherjee',
-    licenca: 'CC BY-SA 4.0',
-    url: 'https://commons.wikimedia.org/wiki/File:Crochet_tablecloth.jpg',
+  bordadoTrilho: {
+    src: '/fotos/bordado-trilho.jpg',
+    alt: 'Bordado em ponto-cruz com figuras coloridas sobre um trilho ondulado, em tecido branco',
+    legenda: 'Figuras coloridas bordadas sobre um trilho',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  bordadoCarrossel: {
+    src: '/fotos/bordado-carrossel.jpg',
+    alt: 'Carrossel de cavalinhos em ponto-cruz, com toldo colorido e bandeira verde',
+    legenda: 'Carrossel bordado em ponto-cruz',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  bordadoRodaGigante: {
+    src: '/fotos/bordado-roda-gigante.jpg',
+    alt: 'Roda-gigante bordada em ponto-cruz, com estrutura laranja e cabines coloridas',
+    legenda: 'Roda-gigante bordada em ponto-cruz',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  crochePecaClara: {
+    src: '/fotos/croche-peca-clara.jpg',
+    alt: 'Peça redonda de crochê claro com pontos vazados, sobre um tecido rosa',
+    legenda: 'Pontos vazados em uma peça de crochê da família',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  crocheEmAndamento: {
+    src: '/fotos/croche-em-andamento.jpg',
+    alt: 'Peça redonda de crochê vermelho e branco, com uma agulha azul e um novelo vermelho ao lado',
+    legenda: 'Peça de crochê em andamento',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  casinhasConjunto: {
+    src: '/fotos/casinhas-conjunto.jpg',
+    alt: 'Conjunto de miniaturas de casas e igrejas com fachadas claras e detalhes azuis',
+    legenda: 'Casas e igrejas em miniatura',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  casinhasFachada: {
+    src: '/fotos/casinhas-fachada.jpg',
+    alt: 'Casinha em miniatura com fachada amarela, faixas verdes e aberturas para porta e janela',
+    legenda: 'Porta e janela recortadas na fachada',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  casinhasIgreja: {
+    src: '/fotos/casinhas-igreja.jpg',
+    alt: 'Miniatura de igreja branca e azul vista de cima, com cruz, altar e piso desenhado',
+    legenda: 'Interior de uma igreja em miniatura',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  casinhasTelhado: {
+    src: '/fotos/casinhas-telhado.jpg',
+    alt: 'Vista frontal de uma miniatura com fachada aberta, colunas azuis e telhado de duas águas',
+    legenda: 'Detalhe da estrutura e do telhado',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  pinturaVidroCenaInfantil: {
+    src: '/fotos/pintura-vidro-cena-infantil.jpg',
+    alt: 'Pintura em vidro de uma menina de chapéu branco em um jardim, ao lado de um gato',
+    legenda: 'Cena de infância em meio à natureza',
+    credito: 'Maria Isabella Ribeiro Chaves',
+  },
+  pinturaVidroCenaReligiosa: {
+    src: '/fotos/pintura-vidro-cena-religiosa.jpg',
+    alt: 'Pintura em vidro de Jesus vestindo vermelho, com uma lanterna, diante de uma porta de madeira',
+    legenda: 'Jesus diante de uma porta',
+    credito: 'Maria Isabella Ribeiro Chaves',
   },
   mercado: {
     src: '/fotos/mercado-thales-ferraz.jpg',
@@ -165,7 +232,8 @@ export const tecnicas = [
     resumo: 'Pequenos "x" que, juntos, desenham flores, letras e memórias em toalhas e caminhos de mesa.',
     texto: 'O ponto-cruz, também chamado de ponto de marca, forma desenhos com pequenos pontos cruzados sobre o tecido. Toalhas e caminhos de mesa em ponto-cruz aparecem entre os produtos de destaque de Sergipe, estado que tem bordado em quase todos os seus municípios.',
     fonte: fontes.baseConceitual + ' p. 35–39; ' + fontes.mercadoBordados + ' p. 37, 69.',
-    foto: 'pontoCruz',
+    foto: 'bordadoCarrossel',
+    fotos: ['bordadoTrilho', 'bordadoCarrossel', 'bordadoRodaGigante'],
   },
   {
     id: 'croche',
@@ -176,7 +244,18 @@ export const tecnicas = [
     texto: 'No crochê, uma agulha com gancho puxa a linha de uma laçada para a próxima. Conforme os pontos se repetem, a peça ganha forma. Em Poço Verde, a técnica aparece em peças para mesa posta como as que a artesã Elaine Santana apresentou na Feira Nacional de Artesanato e Cultura do Ceará, em 2024.',
     fonte: fontes.baseConceitual + ' p. 41.',
     referencias: [referencias.croche],
-    foto: 'crocheToalha',
+    foto: 'crochePecaClara',
+    fotos: ['crochePecaClara', 'crocheEmAndamento'],
+    relato: {
+      titulo: 'O crochê entre irmãs',
+      autora: 'Maria Isabella Ribeiro Chaves',
+      paragrafos: [
+        'O crochê representa uma das formas pelas quais o conhecimento manual pode ser construído e compartilhado dentro do ambiente familiar. Mais do que a elaboração de peças com linhas e agulhas, sua prática envolve paciência, dedicação e experiências de aprendizagem que fortalecem os vínculos entre as pessoas.',
+        'Nas peças registradas, esse conhecimento possui uma história familiar especialmente significativa. O aprendizado aconteceu entre irmãs, que desenvolveram juntas suas habilidades e compartilharam descobertas ao longo do processo. Posteriormente, os conhecimentos adquiridos foram transmitidos às irmãs mais novas, permitindo que a prática continuasse dentro da própria família.',
+        'Essa trajetória demonstra que a transmissão dos saberes manuais nem sempre ocorre por meio de ensinamentos formais. Muitas vezes, ela se desenvolve na convivência, na troca de experiências e no exercício coletivo de aprender e ensinar.',
+        'Assim, cada ponto de crochê carrega não apenas o trabalho necessário à construção da peça, mas também a memória das relações familiares que contribuíram para sua realização. O conhecimento deixa de pertencer a uma única pessoa e passa a ser compartilhado, preservado e reinventado de mão em mão.',
+      ],
+    },
   },
 ];
 
@@ -236,5 +315,33 @@ export const artigos = [
       'Um acervo digital também pode indicar caminhos para conhecer o ofício em pessoa. A Rede Artesol, por exemplo, reúne informações sobre a associação de rendeiras de Divina Pastora e ajuda o público a encontrar quem pratica e compartilha esse saber.',
     ],
     referencias: [referencias.rendeiras],
+  },
+  {
+    id: 'casinhas-artesanais',
+    titulo: 'Casinhas artesanais',
+    eixo: 'Memória e território',
+    resumo: 'Embalagens e cartolina ganham a forma de casas e igrejas do interior de Sergipe.',
+    autora: 'Maria Isabella Ribeiro Chaves',
+    foto: 'casinhasConjunto',
+    fotos: ['casinhasFachada', 'casinhasIgreja', 'casinhasTelhado'],
+    paragrafos: [
+      'A confecção de casinhas artesanais a partir de materiais reutilizados representa uma manifestação de criatividade que também carrega elementos da identidade cultural sergipana. Produzidas com caixas de cosméticos, embalagens, cartolina e outros materiais presentes no cotidiano, essas miniaturas reproduzem características das construções encontradas no interior de Sergipe, transformando objetos simples em representações da arquitetura e da memória local.',
+      'Mais do que construções imaginárias, algumas dessas peças são inspiradas em casas que realmente existem, incluindo residências de moradores da região e igrejas que fazem parte da paisagem e da história das comunidades. Cada detalhe, desde o formato dos telhados até as portas, janelas e fachadas, procura representar elementos dessas construções, preservando, em pequena escala, referências de lugares conhecidos e vivenciados pela população.',
+      'Essa prática artesanal estabelece uma relação entre criatividade, memória afetiva e pertencimento territorial. Ao reproduzir casas e igrejas presentes no cotidiano das comunidades, as miniaturas tornam-se registros materiais de espaços que carregam histórias, lembranças e significados para seus moradores.',
+      'Além de valorizar o reaproveitamento de materiais, essas produções demonstram como o fazer manual pode contribuir para a representação e a preservação de referências culturais locais. Dessa maneira, as casinhas artesanais ultrapassam sua função decorativa e passam a expressar aspectos da sergipanidade, revelando como a identidade de uma comunidade também pode ser reconhecida nas construções, nos lugares e nas memórias que fazem parte de sua história.',
+    ],
+  },
+  {
+    id: 'pintura-em-vidro',
+    titulo: 'Pintura artesanal em vidro',
+    eixo: 'Arte e memória',
+    resumo: 'Uma cena de infância e uma imagem de fé mostram duas possibilidades da pintura em vidro.',
+    autora: 'Maria Isabella Ribeiro Chaves',
+    fotos: ['pinturaVidroCenaInfantil', 'pinturaVidroCenaReligiosa'],
+    paragrafos: [
+      'A pintura artesanal em vidro é uma expressão artística que transforma superfícies transparentes em composições ricas em cores, formas e detalhes. Por meio de traços cuidadosamente definidos e da aplicação de tintas apropriadas, são criadas imagens que unem criatividade, delicadeza e habilidade manual.',
+      'As peças registradas apresentam duas composições distintas: uma cena de infância, representada por uma menina em meio à natureza, e uma imagem religiosa, que retrata Jesus diante de uma porta. Ambas revelam a diversidade de temas que podem ser trabalhados por meio dessa técnica, desde representações do cotidiano até manifestações de fé.',
+      'Mais do que elementos decorativos, essas pinturas representam o cuidado dedicado a cada traço e a valorização de uma forma de expressão artesanal que pode permanecer presente nos ambientes familiares ao longo do tempo.',
+    ],
   },
 ];

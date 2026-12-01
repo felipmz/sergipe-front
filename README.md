@@ -19,7 +19,7 @@ Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `np
 - Complete `projeto` e `equipe` em `src/data.js` quando os dados acadêmicos e o `papel` de cada integrante estiverem confirmados.
 - Para incluir um retrato no “Quem somos”, salve a imagem em `public/fotos/equipe/` e preencha o campo `foto` do integrante em `src/data.js`.
 - Salve as fotos em `public/fotos/` e registre em `fotos`, em `src/data.js`, o caminho `src` (por exemplo, `/fotos/divina-pastora.jpg`), o texto alternativo `alt`, a `legenda` e o `credito`. Informe `url` e `licenca` quando se aplicarem.
-- As chaves `rendaIrlandesa`, `redende` e `ifs` estão prontas para receber os registros. Atualize `maosCroche`, `tobiasBarreto`, `pontoCruz` ou `crocheToalha` para trocar as fotos já exibidas.
+- As chaves `rendaIrlandesa`, `redende` e `ifs` estão prontas para receber os registros. Nas fichas do catálogo, `foto` define a miniatura do cartão e `fotos` reúne as imagens da galeria, quando houver.
 
 ## Rotas
 
