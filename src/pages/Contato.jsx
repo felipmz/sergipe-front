@@ -25,7 +25,7 @@ export default function Contato() {
         <h2>Como contribuir</h2>
         <ul>
           <li>Conte qual técnica você conhece, onde aprendeu e com quem.</li>
-          <li>Envie fotos de peças ou do trabalho em andamento, dizendo quem fez e quem fotografou.</li>
+          <li>Envie fotos de peças ou do trabalho em andamento. Se souber, diga quem fez a peça, quem fotografou e como essas pessoas gostariam de aparecer nos créditos.</li>
           <li>Convide bordadeiras, rendeiras, crocheteiras e associações a entrar em contato.</li>
           <li>Aponte erros ou informações que precisam ser corrigidas.</li>
         </ul>

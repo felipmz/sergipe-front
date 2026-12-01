@@ -12,9 +12,13 @@ export default function Photo({ id, label, tall = false, caption = true, loading
       <img src={foto.src} alt={foto.alt} loading={loading} />
       {caption && (
         <figcaption>
-          {foto.legenda} · Foto de {foto.url ? (
-            <a href={foto.url} target="_blank" rel="noreferrer">{foto.credito}</a>
-          ) : foto.credito}
+          {foto.legenda}
+          {foto.credito && (
+            <> · Foto de {foto.url ? (
+              <a href={foto.url} target="_blank" rel="noreferrer">{foto.credito}</a>
+            ) : foto.credito}</>
+          )}
+          {foto.cedidaPor && ' · Imagem cedida por ' + foto.cedidaPor}
           {foto.licenca && ' (' + foto.licenca + ')'}
         </figcaption>
       )}

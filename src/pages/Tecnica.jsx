@@ -1,6 +1,6 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
-import { ChevronDown, Share2 } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowRight, ChevronDown, Share2 } from 'lucide-react';
 import { fotos, tecnicas } from '../data';
 import share from '../utils/share';
 import Page from '../components/Page';
@@ -43,6 +43,9 @@ export default function Tecnica() {
               <div className="photo-gallery">
                 {item.fotos.map((foto) => <Photo key={foto} id={foto} />)}
               </div>
+            )}
+            {item.leitura && (
+              <p><Link className="text-link" to={item.leitura[1]}>{item.leitura[0]} <ArrowRight size={17} /></Link></p>
             )}
             <details>
               <summary>Fontes <ChevronDown size={18} /></summary>
