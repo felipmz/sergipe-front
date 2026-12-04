@@ -39,7 +39,8 @@
   margin: 0;
 }
 
-.photo-gallery .photo img {
+.photo-gallery .photo img,
+.interview-fair > .photo img {
   height: auto;
   min-height: 0;
   max-height: none;
@@ -148,6 +149,14 @@
 .interview-audio {
   display: block;
   width: min(100%, 30rem);
+}
+
+.fair-artisans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 8px 32px;
+  margin: 24px 0 32px;
+  padding-inline-start: 20px;
 }
 
 .hero-visual > .photo img {
