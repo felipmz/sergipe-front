@@ -59,6 +59,24 @@ export const fotos = {
     legenda: 'Peças expostas na feira de artesanato em Lagarto',
     cedidaPor: creditosDaEntrevista,
   },
+  feiraLagartoArtesas: {
+    src: '/fotos/feira-lagarto/artesas-da-feira.webp',
+    alt: 'Artesãs reunidas junto à banca, com peças expostas e camisetas do Artesanato Lagartense',
+    legenda: 'Grupo de artesãs na feira de artesanato em Lagarto',
+    cedidaPor: creditosDaEntrevista,
+  },
+  feiraLagartoBolsa: {
+    src: '/fotos/feira-lagarto/bolsa-com-flor.webp',
+    alt: 'Mão segurando pela alça redonda uma bolsa marrom em forma de flor',
+    legenda: 'Bolsa com alça redonda e flor em relevo',
+    cedidaPor: creditosDaEntrevista,
+  },
+  feiraLagartoLacos: {
+    src: '/fotos/feira-lagarto/lacos-coloridos.webp',
+    alt: 'Laços de várias cores e estampas reunidos sobre a mesa da feira',
+    legenda: 'Laços coloridos expostos na feira',
+    cedidaPor: creditosDaEntrevista,
+  },
   feiraLagartoSantas: {
     src: '/fotos/feira-lagarto/figuras-artesanais.webp',
     alt: 'Três figuras de santas feitas à mão com flores e detalhes nas vestes',
@@ -364,7 +382,8 @@ export const pessoas = [
     resumo: 'Artesã desde 2006, Magaly conta a Isabella como começou com um conjunto de cozinha pintado e foi aprendendo novos ofícios.',
     entrevistadora: creditosDaEntrevista,
     foto: 'feiraLagartoBanca',
-    fotos: ['feiraLagartoSantas', 'feiraLagartoPecaOval', 'feiraLagartoChapeu', 'feiraLagartoRoupas'],
+    fotoDoGrupo: 'feiraLagartoArtesas',
+    fotos: ['feiraLagartoSantas', 'feiraLagartoBolsa', 'feiraLagartoLacos', 'feiraLagartoPecaOval', 'feiraLagartoChapeu', 'feiraLagartoRoupas'],
     paragrafos: [
       'A primeira peça de Magaly foi um conjunto de cozinha pintado para uso próprio. Ela conta que o trabalho ainda tinha imperfeições, mas ficou bonito e chamou a atenção do marido. A pintura continuou sendo seu principal ofício por um tempo, e essa primeira peça ainda tem um significado especial para ela.',
       'Magaly fez cursos no Sebrae e também teve aulas particulares. Aprendeu bordado com a cunhada e lembra que costumava praticar ao mesmo tempo que observava a demonstração. Hoje faz bolsas, nécessaires e peças em biscuit, além de pintura, crochê e bordado.',
@@ -386,6 +405,7 @@ export const pessoas = [
       ['Maria Izabel', 'crochê'],
       ['Jane', 'santas artesanais'],
       ['Neves', 'laços'],
+      ['Magaly', 'bolsas, nécessaires, biscuit, pintura, crochê e bordado'],
     ],
   },
 ];

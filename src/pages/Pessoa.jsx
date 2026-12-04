@@ -35,22 +35,23 @@ export default function Pessoa() {
             </details>
           </section>
         )}
-        {perfil.fotos?.length > 0 && (
-          <section>
-            <h2>Registros da feira</h2>
-            <div className="photo-gallery">
-              {perfil.fotos.map((foto) => <Photo key={foto} id={foto} />)}
-            </div>
-          </section>
-        )}
         {perfil.artesasDaFeira?.length > 0 && (
-          <section>
-            <h2>Outras artesãs da feira</h2>
-            <ul>
+          <section className="interview-fair">
+            <h2>As artesãs da feira</h2>
+            {perfil.fotoDoGrupo && <Photo id={perfil.fotoDoGrupo} />}
+            <ul className="fair-artisans">
               {perfil.artesasDaFeira.map(([nome, trabalho]) => (
                 <li key={nome}><strong>{nome}</strong> — {trabalho}</li>
               ))}
             </ul>
+            {perfil.fotos?.length > 0 && (
+              <>
+                <h3>Peças expostas na feira</h3>
+                <div className="photo-gallery">
+                  {perfil.fotos.map((foto) => <Photo key={foto} id={foto} />)}
+                </div>
+              </>
+            )}
           </section>
         )}
         <Link className="text-link" to="/vozes">Voltar às vozes <ArrowRight size={17} /></Link>
