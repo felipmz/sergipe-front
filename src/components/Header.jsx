@@ -9,9 +9,9 @@ export default function Header({ menu, reading, onToggleMenu, onToggleReading })
       <div className="container header-inner">
         <Link to="/" className="brand" aria-label="De ponto em ponto, início">
           <svg className="brand-symbol" viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M5 52 C 13 32, 25 60, 33 42 S 42 26, 39 21" fill="none" stroke="#D9A441" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
-            <line x1="35" y1="30" x2="59" y2="6" stroke="#B5583A" strokeWidth="6" strokeLinecap="round" />
-            <ellipse cx="40" cy="25" rx="2.4" ry="5" transform="rotate(45 40 25)" fill="#F6F0E5" />
+            <path d="M5 52 C 13 32, 25 60, 33 42 S 42 26, 39 21" fill="none" stroke="var(--brand-thread)" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
+            <line x1="35" y1="30" x2="59" y2="6" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+            <ellipse cx="40" cy="25" rx="2.4" ry="5" transform="rotate(45 40 25)" fill="var(--nav-background)" />
           </svg>
           <span>
             de ponto<br />

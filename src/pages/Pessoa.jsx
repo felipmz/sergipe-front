@@ -1,59 +1,59 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Headphones } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { pessoas } from '../data';
 import Page from '../components/Page';
 import Breadcrumb from '../components/Breadcrumb';
-import Placeholder from '../components/Placeholder';
+import Photo from '../components/Photo';
 
 export default function Pessoa() {
   const { id } = useParams();
-  const p = pessoas.find((x) => x.id === id);
+  const perfil = pessoas.find((pessoa) => pessoa.id === id);
 
-  if (!p) return <Page title="Perfil não encontrado" />;
+  if (!perfil) return <Page title="Perfil não encontrado" />;
 
   return (
-    <div className="container detail">
-      <Breadcrumb items={[['Vozes', '/vozes'], [p.nome]]} />
-      <div className="detail-grid">
-        <div>
-          <span className="eyebrow">Vozes · {p.local}</span>
-          <h1>{p.nome}</h1>
-          <p className="lead">Um espaço reservado para histórias de vida e práticas ligadas a {p.tecnica.toLowerCase()}.</p>
-          <Placeholder label="Retrato não publicado — aguardando consentimento" />
-          <section className="prose">
-            <h2>Uma história para escutar</h2>
-            <p>Este perfil é ilustrativo. Nenhum nome, fala, fotografia ou voz de participante foi inserido sem consentimento.</p>
-            <h2>Entrevista em áudio</h2>
-            <div className="audio-empty">
-              <Headphones size={28} />
-              <div>
-                <strong>Áudio ainda não disponível</strong>
-                <p>Quando autorizado, o player oferecerá controles nativos e transcrição integral.</p>
-              </div>
-            </div>
+    <div className="container article-detail">
+      <Breadcrumb items={[['Vozes', '/vozes'], [perfil.nome]]} />
+      <span className="eyebrow">Vozes · {perfil.local}</span>
+      <h1>{perfil.titulo}</h1>
+      <p className="lead">{perfil.resumo}</p>
+      <p className="source">Entrevista por {perfil.entrevistadora}</p>
+      {perfil.foto && <Photo id={perfil.foto} />}
+      <div className="prose">
+        {perfil.paragrafos.map((paragrafo) => <p key={paragrafo}>{paragrafo}</p>)}
+        {perfil.audio && (
+          <section>
+            <h2>Trecho em áudio</h2>
+            <p>{perfil.audio.titulo}</p>
+            <audio className="interview-audio" controls preload="none" src={perfil.audio.src} aria-label={perfil.audio.titulo} />
             <details>
-              <summary>Transcrição <ChevronDown size={18} /></summary>
-              <p>Transcrição pendente. Não há entrevista real associada a este exemplo.</p>
+              <summary>Transcrição do trecho <ChevronDown size={18} /></summary>
+              {perfil.audio.transcricao.map(([pessoa, fala]) => (
+                <p key={pessoa}><strong>{pessoa}</strong> — {fala}</p>
+              ))}
             </details>
-            <h2>Trajetória e saberes</h2>
-            <p>O conteúdo final será construído em diálogo com a pessoa retratada, incluindo revisão e possibilidade de retirada.</p>
           </section>
-        </div>
-        <aside className="info-panel">
-          <h2>Sobre este perfil</h2>
-          <dl>
-            <dt>Localidade</dt>
-            <dd>{p.local} (município)</dd>
-            <dt>Saber relacionado</dt>
-            <dd>{p.tecnica}</dd>
-            <dt>Estado</dt>
-            <dd>Perfil demonstrativo</dd>
-            <dt>Contato pessoal</dt>
-            <dd>Não publicado</dd>
-          </dl>
-          <Link className="text-link" to="/vozes">Voltar às vozes <ArrowRight size={17} /></Link>
-        </aside>
+        )}
+        {perfil.fotos?.length > 0 && (
+          <section>
+            <h2>Registros da feira</h2>
+            <div className="photo-gallery">
+              {perfil.fotos.map((foto) => <Photo key={foto} id={foto} />)}
+            </div>
+          </section>
+        )}
+        {perfil.artesasDaFeira?.length > 0 && (
+          <section>
+            <h2>Outras artesãs da feira</h2>
+            <ul>
+              {perfil.artesasDaFeira.map(([nome, trabalho]) => (
+                <li key={nome}><strong>{nome}</strong> — {trabalho}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <Link className="text-link" to="/vozes">Voltar às vozes <ArrowRight size={17} /></Link>
       </div>
     </div>
   );

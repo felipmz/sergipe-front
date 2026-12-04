@@ -35,7 +35,7 @@ Acesse o endereço local indicado pelo Vite. Para gerar a versão estática: `np
 
 ## Privacidade e segurança
 
-- As fichas de técnicas usam pesquisa documental, com a fonte indicada em cada uma. As vozes continuam **demonstrativas**, sem nomes, entrevistas, áudios ou imagens reais de participantes.
+- As fichas de técnicas usam pesquisa documental, com a fonte indicada em cada uma. Os perfis em Vozes incluem crédito da entrevista, e os trechos de áudio têm transcrição.
 - As fotos do Wikimedia Commons exibem autor, licença e link na legenda. Os retratos em `public/fotos/equipe/` foram enviados pela equipe.
 - Não há bibliotecas de rastreamento, cookies de publicidade, serviços de fonte externa ou envio de formulários.
 - Preferências de leitura ficam em `localStorage` no dispositivo do visitante.

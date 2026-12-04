@@ -14,19 +14,21 @@ export default function Vozes() {
     <Page
       eyebrow="Pessoas e memórias"
       title="Vozes de quem faz"
-      intro="A escuta está no centro do acervo. Perfis reais só serão publicados mediante consentimento informado."
+      intro="Conheça as histórias de quem cria, ensina e compartilha saberes manuais em Sergipe."
     >
       <section className="container section compact">
         <div className="search-bar">
           <Search />
           <input
             aria-label="Buscar perfis"
-            placeholder="Buscar por técnica ou município"
+            placeholder="Buscar por nome, técnica ou município"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
         </div>
-        <p className="result-count" role="status">{filtered.length} perfis demonstrativos</p>
+        <p className="result-count" role="status">
+          {filtered.length === 1 ? '1 entrevista' : filtered.length + ' entrevistas'}
+        </p>
         <div className="card-grid">
           {filtered.map((p) => <PersonCard key={p.id} item={p} />)}
         </div>

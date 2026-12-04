@@ -1,17 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import Placeholder from './Placeholder';
+import Photo from './Photo';
 
 export default function PersonCard({ item }) {
   return (
     <Link className="content-card" to={'/vozes/' + item.id}>
-      <Placeholder label="Retrato pendente de autorização" tall />
+      {item.foto && <Photo id={item.foto} caption={false} />}
       <div className="card-body">
         <span className="eyebrow">{item.local}</span>
-        <h3>{item.nome}</h3>
-        <p>{item.tecnica} · Perfil demonstrativo sem identificação pessoal</p>
-        <span className="card-link">Conhecer história <ArrowRight size={17} /></span>
+        <h3>{item.titulo}</h3>
+        <p>{item.resumo}</p>
+        <span className="card-link">Ler entrevista <ArrowRight size={17} /></span>
       </div>
     </Link>
   );

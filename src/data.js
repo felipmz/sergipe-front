@@ -1,9 +1,9 @@
-// Conteúdo editorial. As técnicas usam informações das fontes listadas em `fontes`;
-// as vozes continuam demonstrativas até haver entrevistas autorizadas.
+// As técnicas usam informações das fontes listadas em `fontes`.
 
 // Preencha os campos quando a equipe confirmar os dados.
 const emailDoProjeto = import.meta.env.VITE_CONTATO_EMAIL?.trim() || 'depontoempontosaberetexteis@gmail.com';
 const cedidasPorRosana = 'Rosana Rocha Siqueira';
+const creditosDaEntrevista = 'Maria Isabella Ribeiro Chaves';
 
 export const projeto = {
   nome: 'De ponto em ponto',
@@ -53,6 +53,36 @@ export const equipe = [
 export const fotos = {
   rendaIrlandesa: null,
   redende: null,
+  feiraLagartoBanca: {
+    src: '/fotos/feira-lagarto/banca-de-artesanato.webp',
+    alt: 'Peças em crochê vermelho, rosa, azul e branco expostas na feira',
+    legenda: 'Peças expostas na feira de artesanato em Lagarto',
+    cedidaPor: creditosDaEntrevista,
+  },
+  feiraLagartoSantas: {
+    src: '/fotos/feira-lagarto/figuras-artesanais.webp',
+    alt: 'Três figuras de santas feitas à mão com flores e detalhes nas vestes',
+    legenda: 'Santas artesanais de Jane',
+    cedidaPor: creditosDaEntrevista,
+  },
+  feiraLagartoPecaOval: {
+    src: '/fotos/feira-lagarto/peca-oval.webp',
+    alt: 'Peça oval de crochê marrom com pontos vazados e uma faixa rosa na borda',
+    legenda: 'Peça em crochê com pontos vazados',
+    cedidaPor: creditosDaEntrevista,
+  },
+  feiraLagartoChapeu: {
+    src: '/fotos/feira-lagarto/chapeu-com-flores.webp',
+    alt: 'Chapéu cinza de crochê enfeitado com duas flores amarelas',
+    legenda: 'Chapéu de crochê com flores',
+    cedidaPor: creditosDaEntrevista,
+  },
+  feiraLagartoRoupas: {
+    src: '/fotos/feira-lagarto/roupas-em-manequins.webp',
+    alt: 'Dois manequins com uma peça verde e um casaco claro de crochê',
+    legenda: 'Vestuário em crochê exposto na feira',
+    cedidaPor: creditosDaEntrevista,
+  },
   otaviaRetalhosColoridos: {
     src: '/fotos/acervo-otavia/retalhos-coloridos.jpg',
     alt: 'Seis retalhos claros com flores, desenhos e faixas de pontos vazados',
@@ -325,10 +355,39 @@ export const tecnicas = [
 ];
 
 export const pessoas = [
-  { id: 'voz-01', nome: 'Voz do acervo 01', local: 'Divina Pastora', tecnica: 'Renda irlandesa' },
-  { id: 'voz-02', nome: 'Voz do acervo 02', local: 'Tobias Barreto', tecnica: 'Bordado' },
-  { id: 'voz-03', nome: 'Voz do acervo 03', local: 'Poço Redondo', tecnica: 'Renda de bilro' },
-  { id: 'voz-04', nome: 'Voz do acervo 04', local: 'Aracaju', tecnica: 'Crochê' },
+  {
+    id: 'magaly',
+    nome: 'Magaly',
+    titulo: 'Magaly, da primeira pintura à feira de artesanato',
+    local: 'Lagarto',
+    tecnica: 'Bolsas, nécessaires, biscuit, pintura, crochê e bordado',
+    resumo: 'Artesã desde 2006, Magaly conta a Isabella como começou com um conjunto de cozinha pintado e foi aprendendo novos ofícios.',
+    entrevistadora: creditosDaEntrevista,
+    foto: 'feiraLagartoBanca',
+    fotos: ['feiraLagartoSantas', 'feiraLagartoPecaOval', 'feiraLagartoChapeu', 'feiraLagartoRoupas'],
+    paragrafos: [
+      'A primeira peça de Magaly foi um conjunto de cozinha pintado para uso próprio. Ela conta que o trabalho ainda tinha imperfeições, mas ficou bonito e chamou a atenção do marido. A pintura continuou sendo seu principal ofício por um tempo, e essa primeira peça ainda tem um significado especial para ela.',
+      'Magaly fez cursos no Sebrae e também teve aulas particulares. Aprendeu bordado com a cunhada e lembra que costumava praticar ao mesmo tempo que observava a demonstração. Hoje faz bolsas, nécessaires e peças em biscuit, além de pintura, crochê e bordado.',
+      'A possibilidade de produzir e vender em casa ajudou Magaly a começar. Com o tempo, as feiras levaram seu trabalho a outros públicos e a aproximaram de artesãs de outros municípios. Ela conta que os motivos das peças também podem mudar conforme o lugar, como o caju que usa em trabalhos para Aracaju.',
+      'Magaly diz que o artesanato ajuda a relaxar e que sente orgulho quando alguém reconhece o acabamento de uma peça. Na entrevista, ela lembra que o preço precisa levar em conta o tempo e a dedicação de quem faz.',
+    ],
+    audio: {
+      src: '/audio/magaly-orgulho-pelas-pecas.m4a',
+      titulo: 'O orgulho de ver uma peça valorizada',
+      transcricao: [
+        ['Isabella', 'Quando você produz suas peças e tudo mais, qual o sentimento?'],
+        ['Magaly', 'Meu sentimento é quando a pessoa pega assim, que diz “que coisa belíssima, bem feita”. Aí você tem orgulho do que você está fazendo.'],
+      ],
+    },
+    artesasDaFeira: [
+      ['Maria Alice', 'parafuso'],
+      ['Eliete', 'crochê'],
+      ['Katia', 'pintura'],
+      ['Maria Izabel', 'crochê'],
+      ['Jane', 'santas artesanais'],
+      ['Neves', 'laços'],
+    ],
+  },
 ];
 
 export const artigos = [
