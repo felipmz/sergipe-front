@@ -1,13 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { tecnicas, artigos, fotos, referencias, projeto } from '../data';
+import { tecnicas, artigos, fotos, pessoas, referencias, projeto } from '../data';
 import Photo from '../components/Photo';
 import SectionHead from '../components/SectionHead';
 import TechniqueCard from '../components/TechniqueCard';
 import ArticleCard from '../components/ArticleCard';
 
 export default function Home() {
+  const entrevista = pessoas[0];
+
   return (
     <>
       <section className="hero">
@@ -28,6 +30,20 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {entrevista && (
+        <section className="section section-tint">
+          <div className="container feature-grid">
+            <div>
+              <span className="eyebrow">Vozes de quem faz</span>
+              <h2>{entrevista.titulo}</h2>
+              <p>{entrevista.resumo}</p>
+              <Link className="btn" to={'/vozes/' + entrevista.id}>Ler entrevista <ArrowRight size={18} /></Link>
+            </div>
+            {entrevista.foto && <Photo id={entrevista.foto} />}
+          </div>
+        </section>
+      )}
 
       <section className="section container">
         <div className="feature-grid">
