@@ -155,6 +155,42 @@ export const fotos = {
     legenda: 'Detalhe das faixas bordadas e de seu acabamento',
     cedidaPor: cedidasPorRosana,
   },
+  acervoFotografiaFeira: {
+    src: '/fotos/acervo-otavia/fotografia-antiga-da-feira.webp',
+    alt: 'Fotografia antiga em tons rosados de uma feira de rua, com uma mulher segurando uma criança entre as barracas',
+    legenda: 'Fotografia antiga de uma feira de rua',
+    cedidaPor: cedidasPorRosana,
+  },
+  acervoTecidosRegionais: {
+    src: '/fotos/acervo-otavia/tecidos-com-motivos-regionais.webp',
+    alt: 'Dois tecidos lado a lado, um com o Rio Sergipe e grupos folclóricos e outro com figuras do cangaço',
+    legenda: 'Estampas com referências à cultura sergipana e ao cangaço',
+    cedidaPor: cedidasPorRosana,
+  },
+  acervoDetalheEstampa: {
+    src: '/fotos/acervo-otavia/detalhe-da-estampa-sergipana.webp',
+    alt: 'Detalhe de uma estampa com figuras identificadas como Bumba Meu Boi, Caboclinhos, Parafusos e Lambe-Sujo',
+    legenda: 'Brincantes e paisagens de Sergipe em uma estampa',
+    cedidaPor: cedidasPorRosana,
+  },
+  acervoBonecasRetalhos: {
+    src: '/fotos/acervo-otavia/bonecas-e-tecido-de-retalhos.webp',
+    alt: 'Bonecas de pano e miniaturas diante de um tecido feito com tiras coloridas',
+    legenda: 'Bonecas e miniaturas junto a uma peça de retalhos coloridos',
+    cedidaPor: cedidasPorRosana,
+  },
+  acervoBonecasDePano: {
+    src: '/fotos/acervo-otavia/bonecas-de-pano.webp',
+    alt: 'Três bonecas de pano com roupas floridas e xadrez',
+    legenda: 'Detalhes dos rostos e das roupas das bonecas de pano',
+    cedidaPor: cedidasPorRosana,
+  },
+  acervoMiniaturasCangaco: {
+    src: '/fotos/acervo-otavia/miniaturas-e-figuras-do-cangaco.webp',
+    alt: 'Figuras do cangaço, miniaturas de bois e pequenos objetos reunidos sobre uma mesa',
+    legenda: 'Figuras do cangaço e miniaturas de objetos do cotidiano',
+    cedidaPor: cedidasPorRosana,
+  },
   ifs: {
     src: '/fotos/ifs-campus-lagarto.webp',
     alt: 'Fachada do IFS Campus Lagarto, com arcos, cobogós e palmeiras à frente',
@@ -442,6 +478,11 @@ export const artigos = [
     ],
     secoes: [
       {
+        titulo: 'Uma lembrança da feira',
+        texto: 'A professora Rosana compartilhou esta fotografia antiga de uma feira de rua por seu valor afetivo. Entre as barracas, a cena registra uma mulher com uma criança no colo e pessoas circulando pela feira.',
+        fotos: ['acervoFotografiaFeira'],
+      },
+      {
         titulo: 'Aprender em retalhos',
         texto: 'Quando o tecido novo pesava no orçamento, Otávia praticava em pequenos retalhos. Ela fazia uma amostra para aprender o ponto e, depois, usava o que havia aprendido em outras peças.',
         fotos: ['otaviaRetalhosColoridos', 'otaviaAmostrasVazadas', 'otaviaAmostrasComBordas'],
@@ -454,6 +495,15 @@ export const artigos = [
         titulo: 'O avesso e o acabamento',
         texto: 'Para Rosana, o avesso também merece atenção. É ali que se vê o caminho da linha e o cuidado com o acabamento. Às vezes, quem conhece o ofício vira a peça para examinar o avesso antes de admirar o desenho da frente.',
         fotos: ['acervoAvessoFloral', 'acervoFaixasBordadas', 'acervoBordadoFundoPreto'],
+      },
+      {
+        titulo: 'Sergipe nas estampas',
+        texto: 'As estampas reúnem referências como o Rio Sergipe, os Parafusos e o Bumba Meu Boi. Ao lado delas, outro tecido traz figuras do cangaço em meio à vegetação do sertão.',
+        fotos: ['acervoTecidosRegionais', 'acervoDetalheEstampa'],
+      },
+      {
+        titulo: 'Bonecas de pano e miniaturas',
+        fotos: ['acervoBonecasRetalhos', 'acervoBonecasDePano', 'acervoMiniaturasCangaco'],
       },
     ],
     fonte: 'Relato de Rosana Rocha Siqueira, compartilhado com a equipe em 2026. Além do bordado sobre fundo preto, Rosana cita tapetes de retalhos e trabalhos em ponto-cruz sobre tecido telado de autoria desconhecida.',
